@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Cold Chain</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="i-sensor" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="18.500" r="1"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 14.500a7 7 0 0 1 4 6.500"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 21V4h9v17M15 9h4v12M3 21h18M9 8h3M9 12h3M9 16h3"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.500 6.500a4.500 4.500 0 0 1 6-1.500l-3 3 .5 2 2 .5 0 0 1.500-3a4.500 4.500 0 0 1-6 6L8 21a2.100 2.100 0 0 1-3-3l7.500-7.500a4.500 4.500 0 0 1 2-4z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z"/></symbol>
+  </svg>
+
+  <div id="login" class="login">
+    <div class="welcome">
+      <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg></span><b>Smart Cold Chain</b></div>
+      <div>
+        <h1>Fresh from storage to delivery</h1>
+        <p>Watch temperature and humidity, raise tickets, and check each step on the blockchain record.</p>
+      </div>
+    </div>
+    <form id="loginForm">
+      <div id="roles" class="roles">
+        <div id="roleMarker"></div>
+        <button type="button" data-login="employee" aria-pressed="true">Employee login</button>
+        <button type="button" data-login="admin" aria-pressed="false">Admin login</button>
+      </div>
+      <h2 id="loginTitle">Employee login</h2>
+      <label><span id="idLabel">Employee ID</span> <input name="id" autocomplete="username" autocapitalize="characters" spellcheck="false" required></label>
+      <label for="password">Password
+        <span class="password"><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" id="showPassword" class="link">Show</button></span>
+      </label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Sign in</button>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar">
+      <div class="brand"><span class="logo"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><div><b>Smart Cold Chain</b><small>Command Center</small></div></div>
+      <nav aria-label="Main">
+        <div id="navMarker"></div>
+        <a href="#admin" data-role="admin"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Admin Dashboard</span></a>
+        <a href="#dashboard" data-role="employee"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Dashboard</span></a>
+        <a href="#live"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span>Live Monitoring</span></a>
+        <a href="#batches"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Batches</span></a>
+        <a href="#alerts"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Alerts</span><span id="navCount"></span></a>
+        <a href="#maintenance"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg><span>Tickets</span></a>
+        <a href="#blockchain"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Blockchain</span></a>
+        <a href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="emergency"><div><b><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Emergency</b><button id="callSupport" class="danger">Call Support</button></div></div>
+      <div class="user">
+        <span id="avatar"></span>
+        <div><b id="userName"></b><small id="userId"></small></div>
+        <button id="logout" aria-label="Sign out" title="Sign out"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></button>
+      </div>
+    </aside>
+    <div id="shade"></div>
+
+    <main>
+      <div class="heading">
+        <button id="menu" aria-label="Menu" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div><h1 id="title"></h1><p id="subtitle" class="muted"></p></div>
+      </div>
+
+      <div id="content">
+        <section data-page="admin" hidden>
+          <div id="adminKpis" class="kpis"></div>
+          <div id="members" class="two"></div>
+          <div class="card"><h2>Tickets and complaints</h2><div id="adminTickets" class="scroll"></div></div>
+          <div class="card"><h2>Login details</h2><div id="logins" class="scroll"></div></div>
+        </section>
+
+        <section data-page="dashboard">
+          <div id="banner"></div>
+          <div id="kpis" class="kpis"></div>
+          <div id="cards" class="cards"></div>
+          <div class="card">
+            <div class="row"><h2>Recent events</h2><a href="#blockchain">All records</a></div>
+            <div id="recent"></div>
+          </div>
+        </section>
+
+        <section data-page="live" hidden>
+          <p id="liveEmpty" class="card empty">No batch has entered cold storage yet.</p>
+          <div id="liveBody">
+            <div class="tools">
+              <select id="liveBatch" aria-label="Batch"></select><span id="liveSource"></span>
+              <a class="button ghost push" href="#settings">Connect ESP32</a>
+            </div>
+            <div class="two">
+            <div class="card metric" id="tempCard">
+              <div class="row"><h3>Temperature</h3><span id="tempStatus" class="pill"></span></div>
+              <p class="value"><span id="tempValue">–</span> <small>°C</small></p>
+              <div class="row"><p id="tempRange" class="muted"></p><button data-fault="temp" class="link">Simulate rise</button></div>
+              <div id="tempChart" class="chart" tabindex="0" role="img"></div>
+            </div>
+            <div class="card metric" id="humCard">
+              <div class="row"><h3>Humidity</h3><span id="humStatus" class="pill"></span></div>
+              <p class="value"><span id="humValue">–</span> <small>%</small></p>
+              <div class="row"><p id="humRange" class="muted"></p><button data-fault="hum" class="link">Simulate drop</button></div>
+              <div id="humChart" class="chart" tabindex="0" role="img"></div>
+            </div>
+            </div>
+            <div class="card"><h2>Sensor reading history</h2><div id="history" class="scroll"></div></div>
+          </div>
+        </section>
+
+        <section data-page="batches" hidden>
+          <div class="hero">
+            <div id="head"></div>
+            <div class="journey">
+              <div class="track"><div id="progress"></div></div>
+              <ol id="steps"></ol>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tools">
+              <input id="search" type="search" placeholder="Search batches" aria-label="Search batches">
+              <select id="stageFilter" aria-label="Stage"></select>
+              <button id="openBatch" class="primary push">New batch</button>
+            </div>
+            <div id="batchTable" class="scroll"></div>
+          </div>
+        </section>
+
+        <section data-page="maintenance" hidden>
+          <div class="card"><h2>Tickets and complaints</h2><div id="tickets" class="scroll"></div></div>
+          <div class="card"><h2>Notes</h2><div id="notes"></div></div>
+        </section>
+
+        <section data-page="alerts" hidden>
+          <div class="card"><h2>Needs attention now</h2><div id="noticeList"></div></div>
+          <div class="tools">
+            <h2>Violation history</h2>
+            <select id="alertFilter" aria-label="Show">
+              <option value="">All alerts</option><option value="active">Active</option><option value="ended">Ended</option>
+            </select>
+          </div>
+          <div class="card" id="alertList"></div>
+        </section>
+
+        <section data-page="blockchain" hidden>
+          <div class="tools">
+            <select id="chainBatch" aria-label="Batch"></select>
+            <select id="chainEvent" aria-label="Event"></select>
+          </div>
+          <div class="card">
+            <div class="row">
+              <p id="verifyResult" role="status"></p>
+              <div class="actions"><button id="tamper" class="link"></button><button id="verify" class="primary">Verify records</button></div>
+            </div>
+            <div id="chain" class="scroll"></div>
+            <p class="muted">Demonstration ledger stored in this browser. Each record is linked to the previous one by a SHA-256 hash.</p>
+          </div>
+        </section>
+
+        <section data-page="settings" hidden>
+          <div class="two">
+            <form id="limitsForm" class="card">
+              <h2>Safe limits</h2>
+              <label>Batch <select name="batch" required></select></label>
+              <div class="pair">
+          <label>Min temperature (°C) <input name="tMin" type="number" step="0.1" required></label>
+          <label>Max temperature (°C) <input name="tMax" type="number" step="0.1" required></label>
+          <label>Min humidity (%) <input name="hMin" type="number" min="0" max="100" required></label>
+          <label>Max humidity (%) <input name="hMax" type="number" min="0" max="100" required></label>
+        </div>
+              <p class="error" role="alert"></p>
+              <div class="actions"><button class="primary">Save limits</button><span id="limitsSaved" class="good" role="status"></span></div>
+            </form>
+            <form id="sensorForm" class="card">
+              <div class="row"><h2>ESP32 sensor</h2><span id="sensorState"></span></div>
+              <label>ESP32 address <input name="url" placeholder="192.168.1.50" autocomplete="off" required></label>
+              <label>Batch to monitor <select name="batch" required></select></label>
+              <p class="muted">Keep the ESP32 and this computer on the same Wi-Fi network. Connecting clears the simulated readings of the chosen batch.</p>
+              <p class="error" role="alert"></p>
+              <div class="actions"><button class="primary">Connect</button><button type="button" id="disconnect" class="ghost">Use simulated data</button></div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="row"><h2>System information</h2><button id="reset" class="link">Reset demo data</button></div>
+            <dl id="info" class="info"></dl>
+            <form id="supportForm" class="support">
+              <label>Support phone number <input name="phone" type="tel" maxlength="20" placeholder="Used by the Call Support button"></label>
+              <button class="ghost">Save number</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="helpPanel" class="card" hidden>
+      <h2>Quick help</h2>
+      <div id="questions"></div>
+      <p id="answer" role="status"></p>
+    </div>
+    <button id="help" aria-label="Quick help" aria-expanded="false" aria-controls="helpPanel"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></button>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <h2 id="taskTitle"></h2>
+      <p id="taskHint" class="muted"></p>
+      <label><span id="taskLabel"></span> <textarea name="text" rows="3" maxlength="200" required></textarea></label>
+      <label id="taskType">Type <select name="type"><option>Ticket</option><option>Complaint</option></select></label>
+      <label id="taskPriority">Priority <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+      <p class="error" role="alert"></p>
+      <div class="actions end">
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button id="taskSave" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="batchDialog">
+    <form id="batchForm" method="dialog">
+      <h2>Register a batch</h2>
+      <div class="pair">
+        <label>Batch ID <input name="id" required pattern="[A-Za-z0-9\-]{3,20}" title="3 to 20 letters, numbers or hyphens"></label>
+        <label>Quantity (kg) <input name="qty" type="number" min="1" required></label>
+      </div>
+      <label>Product
+        <input name="product" list="products" required maxlength="40" placeholder="Choose or type a product">
+        <datalist id="products"></datalist>
+      </label>
+      <div class="pair">
+        <label>Source <input name="from" list="cities" required maxlength="40"></label>
+        <label>Destination <input name="to" list="cities" required maxlength="40"></label>
+        <label>Storage unit <input name="storage" required maxlength="40" placeholder="Cold Room 1"></label>
+      </div>
+      <datalist id="cities"></datalist>
+      <div class="pair">
+          <label>Min temperature (°C) <input name="tMin" type="number" step="0.1" required></label>
+          <label>Max temperature (°C) <input name="tMax" type="number" step="0.1" required></label>
+          <label>Min humidity (%) <input name="hMin" type="number" min="0" max="100" required></label>
+          <label>Max humidity (%) <input name="hMax" type="number" min="0" max="100" required></label>
+        </div>
+      <p class="error" role="alert"></p>
+      <div class="actions end">
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button class="primary">Register batch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="alert"></div>
+  <script src="app.js"></script>
+  <script src="sync.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
